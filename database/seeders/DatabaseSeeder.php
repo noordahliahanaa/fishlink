@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\Product;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,11 +12,6 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Original Laravel test user
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
 
         // FishLink sample products
         $items = [
@@ -30,7 +24,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($items as [$name,$category,$price,$stock,$unit,$location,$description,$emoji,$delivery,$seller]) {
-            Product::updateOrCreate(
+            Product::firstorCreate(
                 ['name' => $name, 'seller_name' => $seller],
                 compact('name','category','price','stock','unit','location','description','emoji') + ['delivery_available' => $delivery]
             );
